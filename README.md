@@ -1,0 +1,14 @@
+# qssi-user 16 BQ2A.250615.001-BP2A.250605.031.A3 639 release-keys
+- manufacturer: onn
+- platform: bengal
+- codename: onn8Core
+- flavor: qssi-user
+- release: 16
+- id: BQ2A.250615.001-BP2A.250605.031.A3
+- incremental: 1784611930
+- tags: release-keys
+- fingerprint: onn/onn8Core/onn8Core:16/BQ2A.250615.001-BP2A.250605.031.A3/1784611930:user/release-keys
+- is_ab: true
+- brand: onn
+- branch: qssi-user-16-BQ2A.250615.001-BP2A.250605.031.A3-639-release-keys
+- repo: onn_onn8core_dump
