@@ -1,0 +1,156 @@
+#add by sunny.sang for tinno exp dump
+on post-fs-data
+    # temp log put here
+    mkdir /data/journey_exp
+    mkdir /data/journey_log
+    mkdir /data/journey_log/logfs
+
+    chmod 0775 /data/journey_exp
+    chmod 0775 /data/journey_log
+
+    chown system system /data/journey_exp
+    chown system system /data/journey_log
+
+    restorecon_recursive /data/journey_exp
+    restorecon_recursive /data/journey_log
+
+    # system app need write this
+    chmod 0664 /sys/module/msm_poweroff/parameters/download_mode
+    chown root system /sys/module/msm_poweroff/parameters/download_mode
+
+    # logfs
+    mkdir /mnt/logfs 0664 root system
+    mount vfat /dev/block/by-name/logfs /mnt/logfs noatime
+    start logfs
+
+    # boot log
+    start boot_log
+
+
+##############
+# debug build
+##############
+on property:ro.debuggable=1
+	  setprop persist.journey.log.mobile_log true
+	  # start battery_log
+
+############
+# logfs
+############
+service logfs /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.logfs.sh"
+    oneshot
+    disabled
+    seclabel u:r:dumpstate:s0
+
+on property:sys.journey.logfs.mount=0
+    umount /mnt/logfs
+
+############
+# boot log
+############
+service boot_log /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.log.boot.sh"
+    oneshot
+    disabled
+    seclabel u:r:dumpstate:s0
+
+on property:sys.boot_completed=1
+    stop boot_log
+
+############
+# battery log
+############
+service battery_log /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.log.battery.sh"
+    oneshot
+    disabled
+    seclabel u:r:dumpstate:s0
+
+
+############
+# mobile log
+############
+
+service mobile_log /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.log.sh mobile"
+    oneshot
+    disabled
+    seclabel u:r:dumpstate:s0
+
+service mobile_log_stop /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.log.sh stop_mobile"
+    oneshot
+    disabled
+    seclabel u:r:dumpstate:s0
+
+on property:persist.journey.log.mobile_log=* && property:ro.bootmode=unknown
+    setprop sys.journey.log.mobile_log ${persist.journey.log.mobile_log}
+
+on property:sys.journey.log.mobile_log=true
+    start mobile_log
+
+on property:sys.journey.log.mobile_log=false
+    start mobile_log_stop
+
+on property:init.svc.mobile_log=*
+    exec_background u:r:shell:s0 shell system -- /system/bin/sh /system/bin/am broadcast -a com.journey.logger.svc.changed --es SVC_NAME mobile_log --es SVC_STATUS ${init.svc.mobile_log} --receiver-include-background com.journey.logger
+
+############
+# bugreport
+############
+service journey_bugreport_native /system/bin/dumpstate -d -z
+    oneshot
+    class main
+    disabled
+
+service journey_bugreport /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.bugreport.sh "
+    oneshot
+    class main
+    disabled
+    seclabel u:r:dumpstate:s0
+
+on property:sys.journey.log.journey_bugreport=true
+    start journey_bugreport_native
+    start journey_bugreport
+
+on property:init.svc.journey_bugreport=*
+    exec_background u:r:shell:s0 shell system -- /system/bin/sh /system/bin/am broadcast -a com.journey.logger.svc.changed --es SVC_NAME journey_bugreport --es SVC_STATUS ${init.svc.journey_bugreport} --receiver-include-background com.journey.logger
+
+############
+# modem log
+############
+service modem_log /system_ext/bin/diag_mdlog_system -c -e -f ${persist.journey.mdlog.filemsm:-system_ext/etc/mdlog/golden.cfg} -n ${persist.journey.mdlog.number:-20} -s ${persist.journey.mdlog.size:-100} -w ${persist.journey.mdlog.wait:-/sdcard/} -o ${persist.journey.mdlog.output:-/sdcard/Logs/MD_Logs}
+    disabled
+    user root
+    #group radio log system sdcard_rw media_rw wakelock vendor_qti_diag
+    group radio log system sdcard_rw media_rw wakelock 
+    oneshot
+    seclabel u:r:dumpstate:s0
+
+service modem_log_stop /system_ext/bin/diag_mdlog_system -k
+    disabled
+    user root
+    group radio log system sdcard_rw media_rw wakelock
+    #group radio log system sdcard_rw media_rw wakelock vendor_qti_diag
+    oneshot
+    seclabel u:r:dumpstate:s0
+
+on property:persist.journey.log.modem_log=* && property:ro.bootmode=unknown
+    setprop sys.journey.log.modem ${persist.journey.log.modem_log}
+
+on property:sys.journey.log.modem=true
+    start modem_log
+
+on property:sys.journey.log.modem=false
+    start modem_log_stop
+
+on property:init.svc.modem_log=*
+    exec_background u:r:shell:s0 shell system -- /system/bin/sh /system/bin/am broadcast -a com.journey.logger.svc.changed --es SVC_NAME modem_log --es SVC_STATUS ${init.svc.modem_log} --receiver-include-background com.journey.logger
+
+
+############
+# ramdump
+############
+#add by sunny.sang for tinno exp dump
+service journey_exception_collection /system/bin/sh -c "/system/bin/logwrapper /system_ext/bin/journey.exception.dump.sh"
+    user root
+    group root sdcard_rw media_rw
+    disabled
+    oneshot
+    seclabel u:r:dumpstate:s0
