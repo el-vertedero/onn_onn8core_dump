@@ -1,0 +1,11 @@
+####################################
+# import tinno prop
+import /odm/etc/${ro.boot.sku:-US}.prop
+####################################
+# from variable ADDITIONAL_ODM_PROPERTIES
+####################################
+ro.vendor.qti.va_odm.support=1
+####################################
+# from variable PRODUCT_ODM_PROPERTIES
+####################################
+# end of file
