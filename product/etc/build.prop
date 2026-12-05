@@ -1,0 +1,68 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.bootimage.name=onn8Core
+ro.bootimage.build.fingerprint=onn/onn8Core/onn8Core:16/BQ2A.250615.001-BP2A.250605.031.A3/1784611930:user/release-keys
+####################################
+# from generate-common-build-props
+# import tinno prop.
+import /product/etc/${ro.boot.sku:-US}.prop
+####################################
+####################################
+# from variable ADDITIONAL_PRODUCT_PROPERTIES
+####################################
+ro.product.build.16k_page.enabled=false
+ro.product.page_size=4096
+ro.build.characteristics=tablet
+ro.product.ab_ota_partitions=product,system,system_ext,vbmeta_system
+ro.product.cpu.pagesize.max=4096
+# Value overridden by post_process_props.py. Original value: default
+ro.dalvik.vm.enable_uffd_gc=true
+####################################
+# from variable PRODUCT_PRODUCT_PROPERTIES
+####################################
+persist.vendor.ssr.restart_level=ALL_ENABLE
+remote_provisioning.tee.rkp_only=1
+remote_provisioning.strongbox.rkp_only=1
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com
+ro.appsearch.feature.enable_isolated_storage=
+persist.wm.extensions.enabled=true
+af.fast_track_multiplier=1
+audio.offload.video=true
+audio.deep_buffer.media=true
+audio.sys.noisy.broadcast.delay=500
+audio.sys.mute.latency.factor=2
+audio.sys.routing.latency=0
+audio.offload.min.duration.secs=30
+audio.sys.offload.pstimeout.secs=3
+ro.af.client_heap_size_kbyte=7168
+media.stagefright.audio.deep=false
+aaudio.mmap_policy=2
+aaudio.mmap_exclusive_policy=2
+aaudio.hw_burst_min_usec=2000
+audio.timecheck.timeout_duration_ms=8000
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.avrcp.controller.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=false
+bluetooth.profile.bas.client.enabled=true
+bluetooth.device_id.vendor_id=0x001D
+ro.setupwizard.rotation_locked=false
+setupwizard.theme=glif_v3_light
+ro.opa.eligible_device=true
+ro.com.google.gmsversion=16_202510
+ro.setupwizard.mode=OPTIONAL
+ro.com.google.acsa=true
+ro.com.google.lens.oem_camera_package=com.myos.camera
+ro.com.google.lens.oem_image_package=com.myos.camera
+# end of file
