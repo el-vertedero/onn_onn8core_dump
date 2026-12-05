@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profile>
+<media_volume_speaker>12</media_volume_speaker>
+<media_volume_headset>8</media_volume_headset>
+<media_volume_bt>11</media_volume_bt>
+<ring_volume>12</ring_volume>
+<notification_volume>12</notification_volume>
+<alarm_volume>7</alarm_volume>
+<phone_ringtone>content://media/internal/audio/media/8</phone_ringtone>
+<notification_ringtone>content://media/internal/audio/media/11</notification_ringtone>
+<phone_ringtone_filename>SonimPower.mp3</phone_ringtone_filename>
+<notification_ringtone_filename>Wave.mp3</notification_ringtone_filename>
+<vibrate_for_call>1</vibrate_for_call>
+<screen_lock_sound>1</screen_lock_sound>
+<charging_sound>1</charging_sound>
+<keypresstone>1</keypresstone>
+<notification_light_pulse>0</notification_light_pulse>
+<notification_flash_light_pulse>1</notification_flash_light_pulse>
+<call_flash_light_pulse>1</call_flash_light_pulse>
+</profile>

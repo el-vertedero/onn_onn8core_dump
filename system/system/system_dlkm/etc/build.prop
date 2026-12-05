@@ -1,0 +1,6 @@
+####################################
+# from generate-common-build-props
+# import tinno prop.
+import /system_dlkm/etc/${ro.boot.sku:-US}.prop
+####################################
+# end of file

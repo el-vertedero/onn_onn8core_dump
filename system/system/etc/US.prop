@@ -1,0 +1,37 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.system.brand=onn
+ro.product.system.device=onn8Core
+ro.product.system.manufacturer=onn
+ro.product.system.model=36018340
+ro.product.system.name=onn8Core
+ro.system.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.system.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.system.product.cpu.abilist64=arm64-v8a
+ro.system.build.date=Tue Jul 21 13:35:14 CST 2026
+ro.system.build.date.utc=1784611930
+ro.system.build.fingerprint=onn/onn8Core/onn8Core:16/BQ2A.250615.001-BP2A.250605.031.A3/1784611930:user/release-keys
+ro.system.build.id=BQ2A.250615.001-BP2A.250605.031.A3
+ro.system.build.tags=release-keys
+ro.system.build.type=user
+ro.system.build.version.incremental=1784611930
+ro.system.build.version.release=16
+ro.system.build.version.release_or_codename=16
+ro.system.build.version.sdk=36
+ro.system.build.version.sdk_full=36.0
+
+####################################
+# from variable PRODUCT_SYSTEM_ETC_US_PROPERTIES
+####################################
+ro.tinno.build_product=US
+persist.sys.timezone=America/New_York
+persist.sys.locale=en-US
+ro.product.locale=en-US
+ro.product.manufacturer=onn
+ro.product.name=onn8Core
+ro.product.device=onn8Core
+ro.product.model=36018340
+ro.product.brand=onn
+ro.product.build.number=1784611930

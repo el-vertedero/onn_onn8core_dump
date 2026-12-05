@@ -1,0 +1,19 @@
+#!/system/bin/sh
+echo "start!"
+
+openftm=`getprop vendor.diagext.open_ftm`
+opendisconnect_wifi=`getprop vendor.diagext.disconnect_wifi`
+
+if [ "$openftm" = "true" ]
+then
+    am broadcast -a android.provider.Telephony.SECRET_CODE -d android_secret_code://7
+    setprop vendor.diagext.open_ftm false
+    exit
+fi
+
+if [ "$opendisconnect_wifi" = "1" ]
+then
+    am broadcast -a android.intent.action.tinno_DISCONNECT_WIFI
+    setprop vendor.diagext.disconnect_wifi 0
+    exit
+fi

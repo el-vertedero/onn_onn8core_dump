@@ -1,0 +1,6 @@
+<permissions>
+<privapp-permissions package="com.tcf.engineermode">
+    <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <permission name="android.permission.CONTROL_INCALL_EXPERIENCE"/>
+</privapp-permissions>
+</permissions>

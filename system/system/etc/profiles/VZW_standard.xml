@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profile>
+<media_volume_speaker>8</media_volume_speaker>
+<media_volume_headset>8</media_volume_headset>
+<media_volume_bt>11</media_volume_bt>
+<ring_volume>8</ring_volume>
+<notification_volume>8</notification_volume>
+<alarm_volume>5</alarm_volume>
+<phone_ringtone>content://media/internal/audio/media/67</phone_ringtone>
+<notification_ringtone>content://media/internal/audio/media/65</notification_ringtone>
+<phone_ringtone_filename>VZW_Airwaves.mp3</phone_ringtone_filename>
+<notification_ringtone_filename>Verizon_Alert.ogg</notification_ringtone_filename>
+<vibrate_for_call>0</vibrate_for_call>
+<screen_lock_sound>1</screen_lock_sound>
+<charging_sound>1</charging_sound>
+<keypresstone>1</keypresstone>
+<notification_light_pulse>0</notification_light_pulse>
+<notification_flash_light_pulse>0</notification_flash_light_pulse>
+<call_flash_light_pulse>0</call_flash_light_pulse>
+</profile>

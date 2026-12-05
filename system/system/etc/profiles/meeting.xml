@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profile>
+<media_volume_speaker>0</media_volume_speaker>
+<media_volume_headset>8</media_volume_headset>
+<media_volume_bt>11</media_volume_bt>
+<ring_volume>0</ring_volume>
+<notification_volume>0</notification_volume>
+<alarm_volume>0</alarm_volume>
+<phone_ringtone></phone_ringtone>
+<notification_ringtone></notification_ringtone>
+<vibrate_for_call>1</vibrate_for_call>
+<screen_lock_sound>0</screen_lock_sound>
+<charging_sound>0</charging_sound>
+<keypresstone>0</keypresstone>
+<notification_light_pulse>0</notification_light_pulse>
+<notification_flash_light_pulse>0</notification_flash_light_pulse>
+<call_flash_light_pulse>0</call_flash_light_pulse>
+</profile>

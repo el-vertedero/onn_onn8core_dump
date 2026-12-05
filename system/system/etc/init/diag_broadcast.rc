@@ -1,0 +1,14 @@
+on property:vendor.diagext.open_ftm=true
+    stop diag_broadcast
+    start diag_broadcast
+
+on property:vendor.diagext.disconnect_wifi=1
+    stop diag_broadcast
+    start diag_broadcast
+
+service diag_broadcast /system/bin/diag_broadcast
+    class core
+    user root
+    group root system
+    disabled
+    oneshot
