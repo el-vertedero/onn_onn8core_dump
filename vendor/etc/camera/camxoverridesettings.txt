@@ -1,0 +1,6 @@
+overrideLogLevels=0x7
+logInfoMask=0x80
+logConfigMask=0x70480
+logVerboseMask=0x0
+luxIndexThresholdForAIDenoiser =9999
+#systemLogEnable=FALSE
